@@ -13,9 +13,17 @@ The ShowMe FaceTime agent, built on Chert's video starter (`chert new`). Design:
 | `chert-rooms.mjs`, `greet.mjs` | From Chert's starter, unchanged |
 
 ## Run
+
+For FaceTime, you'll need a provisioned [Chert FaceTime line](https://chert.dev/facetime) with video and caller capture enabled. Follow the [Chert CLI quickstart](https://docs.trychert.com/facetime-cli/quickstart) to sign in and select the project with your assigned line. Use the same `AGENT_NAME` in `.env.local` for the agent and the connector.
+
+From this folder:
+
 ```bash
 npm install && npm test
+cp .env.example .env.local  # First run only. Fill in your own values before starting.
+npx --yes @trychert/facetime@0.1.0-beta.21 login
 ```
+
 Two terminals, from this folder:
 ```bash
 npm start                # or: npm run start:probe  (saves 3 caller frames to probe/ for Gate 1)
@@ -23,7 +31,9 @@ npm start                # or: npm run start:probe  (saves 3 caller frames to pr
 ```bash
 npx --yes @trychert/facetime@0.1.0-beta.21 dev
 ```
-Then FaceTime the line (Video). `.env.local` needs the LiveKit keys, `GOOGLE_API_KEY` (Gemini speech-to-text) and `ELEVENLABS_API_KEY` (voice); `MOCK_VISION=1` until `vision/` is up.
+Wait for `chert dev` to connect, then dial your assigned line using FaceTime Video with the caller's camera on. For the default voice setup, fill in `GOOGLE_API_KEY` (Gemini speech-to-text) and `ELEVENLABS_API_KEY` (voice). Set `MOCK_VISION=1` until `vision/` is up.
+
+If you use your own LiveKit project, set all three `LIVEKIT_*` values from that project. On a Shared plan using Chert rooms, leave all three blank. See [Chert's caller-video setup](https://docs.trychert.com/facetime-cli/video) if the agent connects but cannot see the caller.
 
 Plain LiveKit room without FaceTime minutes: `npm run start:room`, then join the room from the LiveKit Agents Playground with a webcam.
 
