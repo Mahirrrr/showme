@@ -116,11 +116,9 @@ vision/.venv/bin/uvicorn vision.main:app --port 8000
 
 # Web (Node 22+)
 cd web && npm install && npm run dev          # VITE_MOCK=1 npm run dev for mock data
-
-# Agent (needs a Chert line and LiveKit keys)
-cd agent && npm install && cp .env.example .env.local
-npm start                                     # then, in a second terminal: npx @trychert/facetime dev
 ```
+
+For the FaceTime agent, follow the [agent setup guide](agent/README.md#run) to configure `.env.local`, sign in to the assigned Chert project, and start the agent and connector in separate terminals.
 
 **Tests:** `vision/.venv/bin/python -m pytest -q vision/tests` (145 tests), `npm test` in `web/` (20) and in `agent/` (67).
 
